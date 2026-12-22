@@ -10,6 +10,7 @@ import Catalog from "./pages/Catalog.jsx";
 import Brands from "./pages/Brands.jsx";
 import BrandPage from "./pages/BrandPage.jsx";
 import Portfolio from "./pages/Portfolio.jsx";
+import Calda from "./pages/Calda.jsx";
 import PhotoId from "./pages/PhotoId.jsx";
 import Dashboard from "./Dashboard.jsx";
 import { readStoredTheme, applyTheme, storeTheme } from "./lib/theme.js";
@@ -40,6 +41,7 @@ const PRIMARY_NAV = [
 
 const SECONDARY_NAV = [
   { id: "portfolio", label: "Portfólio Agrocete" },
+  { id: "calda", label: "Calda e pH" },
   { id: "custo", label: "Compare dois produtos" },
   { id: "foto", label: "Identificar por foto" },
   { id: "sobre", label: "Sobre" },
@@ -154,6 +156,7 @@ export default function App() {
           />
         )}
         {page === "portfolio" && <Portfolio onOpenProduct={(p) => goCatalogWith(p.name)} />}
+        {page === "calda" && <Calda onOpenProduct={(p) => goCatalogWith(p.name)} />}
         {page === "custo" && <Compare onOpenCatalog={() => go("produtos")} />}
         {page === "manejos" && <Managements onLoadIntoCatalog={loadSelectionIntoCatalog} />}
         {page === "foto" && <PhotoId onOpenProduct={(p) => goCatalogWith(p.name)} onOpenBrand={goBrand} />}

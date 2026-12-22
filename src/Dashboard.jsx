@@ -16,6 +16,7 @@ import {
   ArrowRightLeft,
   Lock,
   User,
+  FlaskConical,
 } from "lucide-react";
 import { PRODUCTS } from "./data/products.js";
 import { EQUIVALENCES, EQUIVALENCE_FOOTNOTES } from "./data/equivalences.js";
@@ -33,6 +34,8 @@ import SearchAutocomplete from "./dashboard/SearchAutocomplete.jsx";
 import { NutrientPillRow } from "./dashboard/NutrientPill.jsx";
 import { nutrientColor } from "./dashboard/nutrientColors.js";
 import { buildCategoryGroups, categoryGroupId } from "./dashboard/categoryGroups.js";
+import CaldaPanel from "./components/CaldaPanel.jsx";
+import BottleTest from "./components/BottleTest.jsx";
 
 const NUTRIENT_META = {
   N: { label: "Nitrogênio", group: "macro" },
@@ -380,6 +383,12 @@ export default function Dashboard({ initialSearch = "", initialMode = null, focu
   }, [allProducts]);
 
   const allBrands = quickBrandOnly ? [AGROCETE] : brandFilter ? [brandFilter] : [AGROCETE, ...COMPETITOR_BRANDS];
+  // Os produtos selecionados como objetos, para a leitura de calda.
+  const selectedProductList = useMemo(
+    () => Object.keys(selected).map((id) => productsById.get(id)).filter(Boolean),
+    [selected, productsById],
+  );
+
   const selectedCount = Object.keys(selected).length;
   const lockedCount = useMemo(() => Object.values(doseOverrides).filter((d) => d?.locked).length, [doseOverrides]);
   const anyFilterActive = !!(searchNorm || brandFilter || categoryFilter || quickBrandOnly);
@@ -1107,6 +1116,22 @@ export default function Dashboard({ initialSearch = "", initialMode = null, focu
             >
               <Download size={16} /> Exportar comparativo em PDF
             </button>
+          </section>
+        )}
+
+        {/* A leitura de calda fica FORA do bloco de comparativo de propósito.
+            Ela estava dentro, e por isso só aparecia quando a seleção já
+            somava nutrientes - um produto sozinho, ou produtos sem composição
+            cadastrada, deixavam a seção invisível mesmo com o manejo montado.
+            A calda não depende de totais de nutriente: depende de ter produto
+            no tanque. */}
+        {selectedProductList.length > 0 && (
+          <section style={{ marginBottom: 16 }}>
+            <SectionHeading icon={<FlaskConical size={16} />} title="Calda e pH" />
+            <CaldaPanel products={selectedProductList} />
+            <div style={{ marginTop: 12 }}>
+              <BottleTest products={selectedProductList} />
+            </div>
           </section>
         )}
 

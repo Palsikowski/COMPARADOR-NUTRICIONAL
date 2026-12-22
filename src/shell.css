@@ -556,3 +556,449 @@
   font-size: 10.5px;
   text-align: center;
 }
+
+/* ===== Calda e pH =====================================================
+   A escala de pH é uma lista que é, ao mesmo tempo, o gráfico e a tabela:
+   cada linha traz o nome, a barra posicionada na escala, o número e o nome
+   da faixa. Assim nenhum valor depende de cor nem de passar o mouse.
+
+   No celular a grade de três colunas vira duas linhas empilhadas: barra de
+   pH em 390px com nome e número na mesma linha não se lê. */
+
+.ph-scale {
+  --ph-name: minmax(0, 1fr);
+  --ph-val: 118px;
+}
+.ph-scale-head,
+.ph-row,
+.calda-scale-row {
+  display: grid;
+  grid-template-columns: var(--ph-name, minmax(0, 1fr)) minmax(120px, 2.2fr) var(--ph-val, 118px);
+  gap: 12px;
+  align-items: center;
+}
+.ph-scale-head {
+  padding: 10px 14px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.ph-row {
+  width: 100%;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+.ph-row:last-child {
+  border-bottom: 0;
+}
+.ph-row-btn {
+  cursor: pointer;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+}
+.ph-row-btn:hover {
+  background: var(--surface-2);
+}
+.ph-row-id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ph-row-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.ph-row-brand {
+  font-size: 11px;
+  line-height: 1.3;
+}
+.ph-row-val {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.ph-row-band {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  line-height: 1.3;
+  margin-top: 1px;
+}
+
+.ph-group,
+.ph-group-static {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 14px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  flex-wrap: wrap;
+}
+.ph-group {
+  cursor: pointer;
+}
+.ph-group-label {
+  font-size: 13px;
+  font-weight: 700;
+}
+.ph-group-count {
+  font-size: 11.5px;
+  margin-left: auto;
+}
+.ph-group-meaning {
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 8px 14px 4px;
+}
+
+/* ----- o chip de pH na ficha do produto ----- */
+.ph-badge-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ph-badge-value {
+  font-size: 16px;
+  font-weight: 700;
+}
+.ph-badge-band {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.ph-badge-scale {
+  margin: 9px 0 2px;
+}
+.ph-badge-note,
+.ph-badge-meaning {
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin: 7px 0 0;
+}
+.ph-badge-pull {
+  font-size: 11.5px;
+  line-height: 1.55;
+  margin: 5px 0 0;
+}
+
+/* ----- o painel de leitura de calda ----- */
+.calda-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 13px 14px;
+}
+.calda-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.calda-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 0;
+}
+.calda-head > .muted-soft {
+  margin-left: auto;
+}
+.calda-scale {
+  margin-bottom: 11px;
+}
+.calda-scale-row {
+  gap: 10px;
+}
+.calda-scale-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calda-scale-val {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+.calda-scale-axis {
+  margin-top: 2px;
+}
+.calda-alert {
+  display: flex;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.calda-block {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+.calda-block-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.calda-line {
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin-bottom: 3px;
+}
+.calda-foot {
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+.calda-caveat {
+  display: flex;
+  gap: 8px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-3);
+}
+.calda-caveat-card {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 13px 15px;
+  margin-bottom: 16px;
+}
+
+/* ----- a tela: chips de faixa e linhas marcáveis ----- */
+.calda-bandbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.calda-bandchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+.calda-bandchip:hover {
+  border-color: var(--border-strong);
+}
+.calda-sel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.calda-pick {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto auto;
+  gap: 11px;
+  align-items: center;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.calda-pick:hover {
+  background: var(--surface-2);
+}
+.calda-pick input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+.calda-pick-id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.calda-pick-val {
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.calda-pick-sheet {
+  font-size: 11.5px;
+  padding: 4px 9px;
+}
+
+@media (max-width: 720px) {
+  /* Três colunas em 390px espremem a barra a ponto de ela não dizer mais
+     nada. Nome e número sobem para a mesma linha; a barra ganha a linha
+     inteira embaixo. */
+  .ph-scale-head,
+  .ph-row,
+  .calda-scale-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 10px;
+  }
+  .ph-scale-head > :nth-child(2),
+  .ph-row-bar,
+  .calda-scale-row > :nth-child(2) {
+    grid-column: 1 / -1;
+  }
+  .ph-row-val {
+    align-items: flex-end;
+  }
+  .ph-scale-head {
+    display: none;
+  }
+  .calda-pick {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    row-gap: 3px;
+  }
+  .calda-pick-sheet {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+}
+
+/* A barra entra como quarta coluna da linha marcável, e o eixo aparece uma
+   vez no topo da tabela, alinhado com ela. */
+.calda-axis {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) minmax(130px, 2fr) auto;
+  gap: 11px;
+  align-items: end;
+  padding: 11px 14px 5px;
+  border-bottom: 1px solid var(--border);
+}
+.calda-axis > :first-child {
+  grid-column: 1 / 3;
+}
+.calda-pick {
+  grid-template-columns: 20px minmax(0, 1fr) minmax(130px, 2fr) auto auto;
+}
+.calda-pick-bar {
+  min-width: 0;
+}
+@media (max-width: 720px) {
+  /* No celular a barra desce para a linha inteira, como no resto do módulo. */
+  .calda-axis {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+  .calda-axis > :nth-child(2) {
+    grid-column: 1 / -1;
+  }
+  .calda-axis > :last-child {
+    display: none;
+  }
+  .calda-pick {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+  }
+  .calda-pick-bar {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ----- teste da garrafa ----- */
+.bottle-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.bottle-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 170px;
+}
+.bottle-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.bottle-hint {
+  font-size: 11.5px;
+  line-height: 1.55;
+  margin: 8px 0 0;
+}
+.bottle-foot {
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 11px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.bottle-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+}
+.bottle-caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 11.5px;
+  color: var(--text-3);
+  padding-bottom: 6px;
+}
+.bottle-table th,
+.bottle-table td {
+  text-align: left;
+  padding: 7px 8px 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  vertical-align: middle;
+}
+.bottle-table thead th {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  font-weight: 700;
+}
+.bottle-table tbody th {
+  font-weight: 600;
+}
+.bottle-amount {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bottle-dose {
+  width: 74px;
+  padding: 4px 7px;
+  font-size: 12.5px;
+}
+.bottle-unit {
+  font-size: 10.5px;
+  margin-left: 5px;
+}
+.bottle-water th {
+  color: var(--info);
+}
+.bottle-water td {
+  border-bottom: 0;
+}
