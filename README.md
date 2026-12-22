@@ -408,6 +408,74 @@ A tabela de origem usa "P" e "K" (elemento) e o catálogo usa P2O5 e K2O
 por ser fator de solo, mas nenhum produto do catálogo declara Al — então esse
 par só aparece na consulta geral.
 
+## Conferências
+
+Tela própria. Lista onde duas fontes discordam sobre o mesmo produto, e onde
+falta dado.
+
+Toda importação de material seguiu a mesma regra — **enriquecer, nunca
+sobrescrever** — e quando o material novo discordava da base, a base ficava e a
+divergência virava uma frase dentro de `observations` do produto. Isso preserva
+o dado, mas esconde a pendência: ninguém abre a ficha de um produto entre 1.647
+para descobrir que existe uma pergunta em aberto sobre ele. Esta tela tira
+essas frases de dentro das fichas e põe numa lista só, com a prova de cada
+decisão (`src/data/dataChecks.js`).
+
+**10 conferências: 3 resolvidas, 7 em aberto.** As resolvidas continuam na
+lista — decisão sem o raciocínio junto vira folclore seis meses depois.
+
+### Resolvidas pela aritmética, sem precisar de fonte nova
+
+- **GRAP Manganês RR Plus** — o material oficial traz `Mn 171,6 g` e
+  `S 100,1 g`, que implicariam densidade 2,45 pelo Mn e 2,50 pelo S: discordam
+  entre si, e qualquer um dos dois é impossível para um foliar. Esses dois
+  números são **exatamente a garantia do GRAP 140 FLUID**, que está no catálogo
+  com S 100,1 e Mn 171,6. Não é divergência de dado: é célula contaminada no
+  PDF. A base (87,5 / 50 a densidade 1,25) fica.
+- **GRAP Amyno 15 e MONT 15** — o `S 76,5` do material implica densidade 1,53,
+  enquanto o Mn da **mesma linha** implica 1,35. A observação de bula já
+  cadastrada no Amyno 15 diz `S 5% (67,50 g/L)`, que é o valor da base.
+- **Pullseed G, o nitrogênio** — o material declara `N 3,0% (53,6 g/L)`, mas
+  3% × 1,34 × 10 = 40,2; o 53,6 corresponderia a 4%. Pullseed L e Ni, mesma
+  densidade, declaram N 3% e valem 40,2. O percentual está certo.
+
+### Em aberto (precisam do rótulo ou da ficha do fabricante)
+
+- **Pullseed G, o zinco** — três leituras e nenhuma se confirma: 8% (107,2 g/L,
+  o que o catálogo usa), 26,8 g/L do material (que corresponde a 2%) e o 1% que
+  Pullseed L e Ni declaram. **É a pendência de maior impacto numérico**: entre
+  13,4 e 107,2 g/L há um fator de 8 no custo por kg de zinco.
+- **PROFOL Produtividade** — Cu 5 × 3 e B 15 × 18 entre as duas fontes ICL. Sem
+  densidade, não há conta que arbitre.
+- **Kellus Inox e Manganês Kmol** — "P" e "K" lidos como P2O5 e K2O (convenção
+  de rótulo no Brasil). Se forem elementares, o P2O5 do Kellus seria 6,87% em
+  vez de 3%.
+- **GRAP Amyno 15 × GRAP MONT 15** — os seis nutrientes e a densidade são
+  idênticos até a última casa; só a dose padrão difere (1,25 × 1,5 L/ha). Ou
+  são duas marcas da mesma formulação, ou um registro saiu do outro — e se
+  forem o mesmo, o comparativo está contando duas vezes.
+- **Duas equivalências Agrocete** marcadas "a confirmar" desde a matriz
+  original (Produbor → GRAP BORIC, Kellus Copper → GRAP COBRE). Equivalência
+  errada vira recomendação errada no botão de transformar manejo.
+- **Dois manejos de Milho** na mesma lista. Não são duplicata: vêm de materiais
+  diferentes e recomendam produtos diferentes, mas só um registra a origem, e
+  no nome os dois são "Milho".
+
+### Dado que nunca chegou
+
+Contado do catálogo em tempo de renderização, não escrito à mão — número
+cravado no código envelhece na primeira importação e vira mentira silenciosa.
+
+| Lacuna | Quantos | Por quê |
+| --- | --- | --- |
+| Travados em percentual | 73 produtos | Sem densidade não dá para converter %m/m em g/L, e sem g/L o produto não entra em custo por kg de nutriente nem no NCI. Assumir densidade 1,0 seria inventar a base da conta. Uma densidade destrava o produto inteiro. |
+| Sem composição declarada | 445 produtos | Entraram pela matriz de equivalência, que traz nome e equivalente Agrocete mas nenhuma garantia. |
+| Mesmo nome em marcas diferentes | 41 nomes | "Magnésio", "Zinco", "Molibdênio 15%" se repetem entre fabricantes. Não é erro, é o mercado — fica listado para quem monta manejo saber que precisa olhar a marca. |
+
+**Nenhum número de produto foi alterado para montar esta lista.** As resolvidas
+confirmam o valor que já estava no catálogo; as em aberto continuam com o valor
+da base e a dúvida à vista, na tela e na ficha.
+
 ## Calda e pH
 
 Tela própria (**Calda e pH**) e um bloco dentro da bancada de manejo. Serve a

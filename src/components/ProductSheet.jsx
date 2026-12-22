@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { X, Plus, Check, AlertTriangle, Lightbulb, Leaf, Pencil, Beaker, Droplets, Sparkles, FlaskConical, ArrowLeftRight } from "lucide-react";
 import { nutrientColor } from "../dashboard/nutrientColors.js";
 import { concentrationUnit, doseUnit, fmtNum } from "../lib/economics.js";
@@ -18,6 +18,22 @@ import PhBadge from "./PhBadge.jsx";
 // sumir — a ausência também é informação na hora de cotar.
 export default function ProductSheet({ product, selected, onToggle, onClose, onEdited }) {
   const [editing, setEditing] = useState(false);
+
+  // A ficha fechava só no X e no clique de fora. Esc é o gesto que todo mundo
+  // tenta numa modal, e sem ele quem navega por teclado fica preso aqui.
+  // Enquanto o editor de composição está aberto, Esc sai do editor primeiro:
+  // fechar a ficha inteira descartaria o que a pessoa estava digitando.
+  useEffect(() => {
+    if (!product) return undefined;
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      if (editing) setEditing(false);
+      else onClose?.();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [product, editing, onClose]);
+
   if (!product) return null;
   const nutrients = Object.entries(product.nutrients || {})
     .filter(([, v]) => Number(v) > 0)

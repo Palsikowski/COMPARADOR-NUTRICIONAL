@@ -11,6 +11,7 @@ import Brands from "./pages/Brands.jsx";
 import BrandPage from "./pages/BrandPage.jsx";
 import Portfolio from "./pages/Portfolio.jsx";
 import Calda from "./pages/Calda.jsx";
+import Conferencias from "./pages/Conferencias.jsx";
 import PhotoId from "./pages/PhotoId.jsx";
 import Dashboard from "./Dashboard.jsx";
 import { readStoredTheme, applyTheme, storeTheme } from "./lib/theme.js";
@@ -44,6 +45,7 @@ const SECONDARY_NAV = [
   { id: "calda", label: "Calda e pH" },
   { id: "custo", label: "Compare dois produtos" },
   { id: "foto", label: "Identificar por foto" },
+  { id: "conferencias", label: "Conferências" },
   { id: "sobre", label: "Sobre" },
 ];
 
@@ -166,6 +168,7 @@ export default function App() {
           ) : (
             <Brands onOpenBrand={goBrand} />
           ))}
+        {page === "conferencias" && <Conferencias />}
         {page === "sobre" && <About />}
         {isCatalog && (
           <Catalog

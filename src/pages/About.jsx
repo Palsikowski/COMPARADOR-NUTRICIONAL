@@ -24,6 +24,15 @@ export default function About() {
         origem rastreável; onde o dado não existe, a plataforma diz que não existe em vez de estimar.
       </p>
 
+      {/* A Sobre explica o método; as pendências concretas do catálogo têm
+          tela própria. Sem este ponteiro, a lista de conferências só é
+          encontrada por quem já sabe que ela existe. */}
+      <p className="muted" style={{ fontSize: 13.5, lineHeight: 1.6, margin: "14px 0 0" }}>
+        Onde duas fontes discordam sobre o mesmo produto, a divergência fica registrada e visível na
+        tela <strong>Conferências</strong>, com a prova de cada decisão e o que ainda falta conferir
+        no rótulo do fabricante.
+      </p>
+
       <Section title="Cobertura dos dados">
         <p className="muted" style={{ fontSize: 13.5, lineHeight: 1.6, marginTop: 0 }}>
           Medida sobre o catálogo atual, não estimada:
