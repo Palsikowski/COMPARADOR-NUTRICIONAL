@@ -408,6 +408,78 @@ A tabela de origem usa "P" e "K" (elemento) e o catálogo usa P2O5 e K2O
 por ser fator de solo, mas nenhum produto do catálogo declara Al — então esse
 par só aparece na consulta geral.
 
+## Calda e pH
+
+Tela própria (**Calda e pH**) e um bloco dentro da bancada de manejo. Serve a
+uma pergunta só: *dá para pôr estes produtos no mesmo tanque?*
+
+**O que a tela mostra**
+
+- Os 51 produtos do catálogo que têm pH declarado, posicionados numa escala de
+  0 a 14. Quem declara faixa (`"2,2 a 3,2"`, `">13"`) aparece como barra, não
+  como ponto — a faixa é o dado, e achatá-la num número esconderia que o lote
+  pode cair de um lado ou do outro de um corte.
+- Cinco classificações, com os cortes em 3,5 / 5 / 6,5 / 7,5: ácido forte (14
+  produtos), ácido (8), levemente ácido (14), neutro (9), alcalino (6). Cada
+  uma leva ícone e nome escrito — a cor nunca carrega a informação sozinha.
+- Ao marcar produtos, uma leitura da seleção: ácido forte junto com alcalino,
+  risco de hidrólise alcalina, faixa muito ácida, incompatibilidade declarada
+  em bula (o caso do GRAP 140 FLUID com glifosato) e ordem de mistura quando a
+  formulação está cadastrada.
+
+**A regra que a tela existe para proteger**
+
+> O pH no catálogo é o do **produto concentrado**, medido pelo fabricante. Não
+> é o pH da calda.
+
+Um produto de pH 1,5 a 1 L em 200 L de água não deixa a calda em 1,5: o
+resultado depende da dose, do volume, da alcalinidade (poder tampão) da água e
+do resto do tanque — e nenhum desses quatro dados está no catálogo. Por isso a
+ressalva aparece **antes** do primeiro número da tela, e o app em nenhum
+momento calcula um pH final de calda. A recomendação é sempre medir no tanque.
+
+**Cobertura: 51 de 1.647 produtos.** Os outros 1.596 ficam em *dados
+insuficientes para avaliação completa*. Isso não é lacuna de cadastro: pH de
+produto formulado não está em base pública nenhuma. O AGROFIT registra o
+produto e **não publica pH** — o dado vem da bula e da FISPQ de cada
+fabricante, documento por documento. Dos 51, um é estimado e vai marcado como
+estimado, porque pH estimado não é pH medido.
+
+Os cortes vêm de material técnico de extensão (Sistema FAEP PR.361; Campo &
+Negócios; Informativo 061 Coopavel/Terra Aviação), citado na própria tela.
+Nenhuma dessas fontes mediu os produtos deste catálogo, e as tabelas de "pH
+ideal por produto" que circulam no mercado se contradizem entre si — o
+Informativo 061 avisa que seus próprios dados podem conter erros. Por isso o
+app classifica faixa e aponta o que medir, e **não publica pH de defensivo que
+não veio da bula do próprio produto**.
+
+### Teste da garrafa
+
+Dentro da mesma tela: a calda reproduzida em escala pequena, para ver se talha
+antes de encher o tanque.
+
+A conta é uma regra de três — `dose/ha ÷ taxa de aplicação × volume do
+recipiente` — e a água é o que sobra do recipiente depois dos produtos. Os
+produtos e as doses já vêm da seleção, então não se digita de novo o que o app
+já sabe; a dose fica editável na própria linha.
+
+- **A taxa de aplicação começa vazia de propósito.** É ela que manda em toda a
+  conta, e um valor padrão produziria um número de aparência certa e origem
+  inventada. Sem ela, a tabela não aparece.
+- Sólido entra em grama e **não** desconta do volume de água: grama só vira
+  mililitro se a densidade for exatamente 1.
+- O app avisa quando os produtos sozinhos já passam do volume do recipiente.
+
+Fonte: [Teste da Garrafa](https://www.calculadoradefensivos.com.br/teste-garrafa)
+(Calculadora de Defensivos), conferida com os números dela — 1.000 mL/ha a
+150 L/ha numa garrafa de 2 L dá 13 mL de produto e 1,99 L de água, igual à
+nossa implementação.
+
+O que o teste **não** faz, e a fonte diz o mesmo: dar o veredito. Ele dá a
+proporção. O que conta como incompatível — nata, precipitado, separação,
+aquecimento — vem do rótulo e da bula de cada produto, e o app não inventa
+essa lista.
+
 ## Identificar por foto
 
 Fotografe o rótulo: o app lê o texto impresso e procura no catálogo.

@@ -11,6 +11,7 @@ import { isEdited } from "../lib/overrides.js";
 import { NUTRIENT_LABEL } from "../lib/nutrientLabels.js";
 import { interactionsWithin } from "../data/nutrientInteractions.js";
 import InteractionList, { InteractionSourceNote } from "./InteractionList.jsx";
+import PhBadge from "./PhBadge.jsx";
 
 // Ficha técnica: tudo que o cadastro tem sobre o produto, com a origem do
 // dado à vista. Campo sem informação aparece como "não informado" em vez de
@@ -314,11 +315,16 @@ export default function ProductSheet({ product, selected, onToggle, onClose, onE
 
         {(product.ph || product.salineIndex) && (
           <Section title="Propriedades físico-químicas">
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {product.ph && <Stat label="pH" value={product.ph} />}
-              {product.salineIndex && <Stat label="Índice salino" value={`${product.salineIndex}%`} />}
-              {product.density && <Stat label="Densidade" value={`${product.density} kg/L`} />}
-            </div>
+            {/* O pH saiu do Stat solto e ganhou faixa, ícone e leitura de
+                calda: "2,2 a 3,2" sozinho não diz a quem monta calda se dá
+                para misturar com o boro. Ver PhBadge. */}
+            {product.ph && <PhBadge product={product} />}
+            {(product.salineIndex || product.density) && (
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: product.ph ? 12 : 0 }}>
+                {product.salineIndex && <Stat label="Índice salino" value={`${product.salineIndex}%`} />}
+                {product.density && <Stat label="Densidade" value={`${product.density} kg/L`} />}
+              </div>
+            )}
           </Section>
         )}
 
