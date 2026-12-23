@@ -105,10 +105,13 @@ export default function BrandPage({ brand, onBack, dark, onPortfolio }) {
         </div>
       </header>
 
-      {brand === AGROCETE && onPortfolio && (
+      {/* O atalho era só da Agrocete porque o portfólio era só da Agrocete.
+          Agora a tela serve qualquer empresa, então o atalho acompanha — e
+          leva a marca junto, para abrir já no portfólio certo. */}
+      {onPortfolio && (
         <button
           className="card"
-          onClick={onPortfolio}
+          onClick={() => onPortfolio(brand)}
           style={{
             display: "flex",
             alignItems: "center",
@@ -128,7 +131,9 @@ export default function BrandPage({ brand, onBack, dark, onPortfolio }) {
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: "block", fontSize: 14.5, fontWeight: 700 }}>Portfólio completo</span>
             <span className="muted" style={{ display: "block", fontSize: 12.5, marginTop: 2 }}>
-              Garantia e dose por cultura de todo o portfólio, numa tela — e em PDF.
+              {brand === AGROCETE
+                ? "Garantia e dose por cultura de todo o portfólio, numa tela — e em PDF."
+                : `A garantia de cada produto ${brand}, numa tela — e em PDF para levar.`}
             </span>
           </span>
           <ArrowRight size={16} style={{ color: "var(--brand)", flexShrink: 0 }} />
