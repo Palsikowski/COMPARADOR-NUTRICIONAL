@@ -209,8 +209,8 @@ export default function Home({ onCompare, onCatalog, onSearchTerm, onBrands, onP
           />
           <ActionCard
             icon={<Leaf size={18} />}
-            title="Portfólio Agrocete"
-            desc="Todo o portfólio numa tela, com garantia e dose por cultura."
+            title="Portfólio por empresa"
+            desc="O catálogo de qualquer empresa numa tela, com a garantia de cada produto — e em PDF."
             onClick={onPortfolio}
           />
           <ActionCard

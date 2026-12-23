@@ -317,16 +317,55 @@ imprimir, e sai sempre na paleta clara — papel é sempre claro, independente d
 tema que estava aberto. O cabeçalho da tabela se repete quando ela vira a
 página.
 
-## Portfólio Agrocete
+## Portfólio (qualquer empresa)
 
-A tabela do material oficial dentro do app: os **32 produtos** com a garantia de
-cada um e a dose por cultura, agrupados como a Agrocete agrupa (Nutrição e
-Fisiologia, Tecnologia de Aplicação, Biológicos). Chega por três caminhos — o
-menu **Mais**, o atalho da home e um botão no painel da Agrocete — e sai em
-**PDF em paisagem** para imprimir.
+O catálogo de uma empresa inteira numa folha só: a garantia de cada produto,
+agrupada como a empresa agrupa, com a dose por cultura quando ela existe. Chega
+por três caminhos — o menu **Mais**, o atalho da home e o botão no painel de
+qualquer empresa — e sai em **PDF em paisagem** para imprimir.
+
+A tela nasceu exclusiva da Agrocete, porque foi para ela que chegou um material
+de posicionamento com agrupamento e dose por cultura. Mas quem vai conversar
+sobre a linha do concorrente precisa da mesma folha, e o catálogo já tem a
+garantia das outras 60 empresas. **O seletor cobre as 61 empresas**, com o
+número de produtos com garantia ao lado de cada nome.
+
+### A tabela se monta com o que a empresa tem
+
+O que muda de uma empresa para outra não é o formato: é **quanto dado existe**.
+Então as colunas aparecem e somem conforme o cadastro, em vez de a tela exibir
+travessões:
+
+| | Como é decidido |
+| --- | --- |
+| **Agrupamento** | `portfolioGroup` (só a Agrocete tem) → `line` (GRAN7, ICL, NITRO, BRANDT, MICROXISTO, BIENCE) → `category` → nenhum |
+| **Dose por cultura** | só aparece se a empresa tiver `culturas` cadastrada — hoje só a Agrocete |
+| **Composição / tecnologia** | só aparece se algum produto da empresa tiver `technology` |
+
+Na prática: a **Agrocete** sai com seis colunas e três grupos; a **ICL**, com
+três colunas e doze linhas de produto; a **YARA**, com duas colunas e nenhum
+cabeçalho de grupo — a tabela começa direto, sem um título inventado. Uma
+coluna de travessões em 60 linhas não é informação, é ruído que faz o leitor
+procurar um dado que nunca existiu.
+
+**O balde do que não foi classificado vai sempre por último**, por maior que
+seja — na ICL ele é o maior grupo, e deixá-lo liderar faria a página abrir pelo
+que a empresa não organizou. E ele tem nome de acordo com o que faltou: *Fora
+do material de posicionamento* na Agrocete (produto que existe no catálogo mas
+não está na folha oficial), *Sem linha declarada* nas demais.
+
+### Procedência, em vez de um carimbo de "oficial"
+
+O rodapé da tela e do PDF diz de onde vieram os dados **daquela empresa**,
+agregando o campo `fonte` de cada produto pelo mesmo classificador da ficha
+técnica. Nada é escrito à mão por empresa: seria fácil prometer "material
+oficial" a uma marca cujo dado veio da matriz de equivalência. A Agrocete sai
+como *43 oficial, 27 informado*; a NITRO, como *30 informado, 8 não
+verificado*. Quando a empresa tem produto sem garantia declarada, o rodapé diz
+quantos são e por quê.
 
 - **A garantia exibida é a mesma que alimenta os cálculos do app**, em g/L ou
-  g/kg com o %m/m ao lado — não uma segunda transcrição do material. Duas
+  g/kg com o %m/m ao lado — não uma segunda transcrição de material nenhum. Duas
   versões da mesma garantia divergiriam com o tempo, e é este papel que vai
   para a mão do cliente.
 - **Biológico e adjuvante não têm garantia nutricional**: a "garantia" deles no
@@ -336,7 +375,10 @@ menu **Mais**, o atalho da home e um botão no painel da Agrocete — e sai em
 - **No celular a tabela vira card por produto** — seis colunas em 390px não se
   lê.
 - O PDF sai em paisagem porque em retrato a coluna de garantias fica com duas
-  palavras por linha e a tabela perde a função de consulta rápida.
+  palavras por linha e a tabela perde a função de consulta rápida. **As colunas
+  do PDF acompanham a empresa**: sem cultura e sem tecnologia, a garantia fica
+  com a largura inteira em vez de a tabela terminar no meio do papel. O arquivo
+  sai nomeado pela empresa (`portfolio-yara.pdf`).
 
 ### Correção do texto justificado letra a letra
 

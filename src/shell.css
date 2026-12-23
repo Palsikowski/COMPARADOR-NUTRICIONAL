@@ -1190,3 +1190,23 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* O seletor de empresa do portfólio fica à esquerda da busca, com rótulo
+   visível: um select sem rótulo entre 61 opções não diz o que escolhe. */
+.port-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 180px;
+}
+.port-brand select {
+  min-width: 180px;
+  max-width: 260px;
+}
+@media (max-width: 720px) {
+  .port-brand,
+  .port-brand select {
+    min-width: 100%;
+    max-width: none;
+  }
+}

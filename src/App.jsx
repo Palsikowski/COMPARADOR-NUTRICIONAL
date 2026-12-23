@@ -41,7 +41,7 @@ const PRIMARY_NAV = [
 ];
 
 const SECONDARY_NAV = [
-  { id: "portfolio", label: "Portfólio Agrocete" },
+  { id: "portfolio", label: "Portfólio" },
   { id: "calda", label: "Calda e pH" },
   { id: "custo", label: "Compare dois produtos" },
   { id: "foto", label: "Identificar por foto" },
@@ -51,6 +51,8 @@ const SECONDARY_NAV = [
 
 export default function App() {
   const [page, setPage] = useState("home");
+  // De qual empresa o portfólio abre quando se chega pela página dela.
+  const [portfolioBrand, setPortfolioBrand] = useState(null);
   const [catalogSearch, setCatalogSearch] = useState("");
   const [pendingSelection, setPendingSelection] = useState(null);
   const [catalogNonce, setCatalogNonce] = useState(0);
@@ -152,19 +154,19 @@ export default function App() {
             onCatalog={() => go("produtos")}
             onSearchTerm={goCatalogWith}
             onBrands={() => go("empresas")}
-            onPortfolio={() => go("portfolio")}
+            onPortfolio={(b) => { if (typeof b === "string") setPortfolioBrand(b); go("portfolio"); }}
             onManagements={() => go("manejos")}
             onPhoto={() => go("foto")}
           />
         )}
-        {page === "portfolio" && <Portfolio onOpenProduct={(p) => goCatalogWith(p.name)} />}
+        {page === "portfolio" && <Portfolio brand={portfolioBrand} onOpenProduct={(p) => goCatalogWith(p.name)} />}
         {page === "calda" && <Calda onOpenProduct={(p) => goCatalogWith(p.name)} />}
         {page === "custo" && <Compare onOpenCatalog={() => go("produtos")} />}
         {page === "manejos" && <Managements onLoadIntoCatalog={loadSelectionIntoCatalog} />}
         {page === "foto" && <PhotoId onOpenProduct={(p) => goCatalogWith(p.name)} onOpenBrand={goBrand} />}
         {page === "empresas" &&
           (openBrand ? (
-            <BrandPage key={openBrand} brand={openBrand} dark={dark} onBack={() => setOpenBrand(null)} onPortfolio={() => go("portfolio")} />
+            <BrandPage key={openBrand} brand={openBrand} dark={dark} onBack={() => setOpenBrand(null)} onPortfolio={(b) => { if (typeof b === "string") setPortfolioBrand(b); go("portfolio"); }} />
           ) : (
             <Brands onOpenBrand={goBrand} />
           ))}
